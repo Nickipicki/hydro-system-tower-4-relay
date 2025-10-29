@@ -1,0 +1,83 @@
+ESP8266 HYDROPONIC SYSTEM WIRING DIAGRAM
+==========================================
+
+ESP8266 (NodeMCU/Wemos D1 Mini) Pinout:
+┌─────────────────────────────────────┐
+│  ESP8266                            │
+│  ┌─────────────────────────────────┐ │
+│  │ 3.3V  GND  D1  D2  D5  D6  A0  │ │
+│  └─────────────────────────────────┘ │
+└─────────────────────────────────────┘
+
+CONNECTIONS:
+============
+
+1. BODENFEUCHTIGKEITSSENSOR:
+   ┌─────────────────┐
+   │   Sensor        │
+   │  ┌─────────────┐│
+   │  │ VCC  GND  A0││
+   │  └─────────────┘│
+   └─────────────────┘
+        │    │    │
+        │    │    └─── A0 (Analog Input)
+        │    └──────── GND
+        └───────────── 3.3V
+
+2. 4-KANAL RELAISMODUL:
+   ┌─────────────────────────────┐
+   │        Relaismodul          │
+   │  ┌─────────────────────────┐│
+   │  │VCC GND IN1 IN2 IN3 IN4  ││
+   │  └─────────────────────────┘│
+   └─────────────────────────────┘
+        │    │    │    │    │    │
+        │    │    │    │    │    └─── D6 (Pumpe 4)
+        │    │    │    │    └──────── D5 (Pumpe 3)
+        │    │    │    └───────────── D2 (Pumpe 2)
+        │    │    └────────────────── D1 (Pumpe 1)
+        │    └─────────────────────── GND
+        └──────────────────────────── 5V (oder 3.3V)
+
+3. PUMPENANSCHLUSS:
+   Jede Pumpe wird über das Relais geschaltet:
+   ┌─────────────┐    ┌─────────────┐
+   │   Relais    │    │   Pumpe     │
+   │   Kanal 1   │────│   Pumpe 1   │
+   └─────────────┘    └─────────────┘
+   
+   ┌─────────────┐    ┌─────────────┐
+   │   Relais    │    │   Pumpe     │
+   │   Kanal 2   │────│   Pumpe 2   │
+   └─────────────┘    └─────────────┘
+   
+   ┌─────────────┐    ┌─────────────┐
+   │   Relais    │    │   Pumpe     │
+   │   Kanal 3   │────│   Pumpe 3   │
+   └─────────────┘    └─────────────┘
+   
+   ┌─────────────┐    ┌─────────────┐
+   │   Relais    │    │   Pumpe     │
+   │   Kanal 4   │────│   Pumpe 4   │
+   └─────────────┘    └─────────────┘
+
+STROMVERSORGUNG:
+================
+- ESP8266: 3.3V (über USB oder externes Netzteil)
+- Relaismodul: 5V (oder 3.3V je nach Modell)
+- Pumpen: 3-5V DC
+- Sensor: 3.3V
+
+SICHERHEITSHINWEISE:
+====================
+- Relais für 220V nur von Fachkundigen anschließen
+- Pumpen mit Niederspannung (12V/24V) verwenden
+- Alle Verbindungen vor dem Einschalten prüfen
+- Fehlerstromschutzschalter verwenden
+
+TROUBLESHOOTING:
+================
+- Sensor zeigt 0%: Verdrahtung prüfen, Sensor in feuchte Erde
+- Pumpen starten nicht: Relais-Verdrahtung prüfen
+- WiFi-Verbindung fehlschlägt: SSID/Passwort prüfen
+- Web-Interface nicht erreichbar: IP-Adresse im Seriellen Monitor prüfen
